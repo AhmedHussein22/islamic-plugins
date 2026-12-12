@@ -1,0 +1,92 @@
+{
+  "name": "islamic-dua",
+  "displayName": "Islamic Dua",
+  "description": "Quran and Sunnah supplications with Arabic context and sources.",
+  "version": "0.2.1",
+  "publisher": "ahmedhussein22",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "islam",
+    "arabic",
+    "reminders",
+    "dua",
+    "quran"
+  ],
+  "icon": "icon.png",
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AhmedHussein22/islamic-plugins.git",
+    "directory": "vscode/dua"
+  },
+  "bugs": {
+    "url": "https://github.com/AhmedHussein22/islamic-plugins/issues"
+  },
+  "homepage": "https://github.com/AhmedHussein22/islamic-plugins",
+  "contributes": {
+    "commands": [
+      {
+        "command": "islamicDua.showNow",
+        "title": "اعرض دعاء الآن",
+        "category": "Islamic Dua"
+      }
+    ],
+    "configuration": {
+      "title": "Islamic Dua",
+      "properties": {
+        "islamicDua.intervalMinutes": {
+          "type": "integer",
+          "enum": [
+            0,
+            30,
+            60,
+            120
+          ],
+          "default": 60,
+          "scope": "application",
+          "description": "المدة بين التذكيرات بالدقائق. اختار ٠ لإيقاف التذكير التلقائي.",
+          "enumDescriptions": [
+            "إيقاف التذكير",
+            "كل ٣٠ دقيقة",
+            "كل ٦٠ دقيقة",
+            "كل ١٢٠ دقيقة"
+          ]
+        }
+      }
+    }
+  },
+  "reminders": {
+    "title": "الدعاء",
+    "settingsSection": "islamicDua",
+    "showCommand": "islamicDua.showNow",
+    "quranAttribution": true
+  },
+  "files": [
+    "LICENSE",
+    "extension.cjs",
+    "catalog.cjs",
+    "render.cjs",
+    "media/reminder.css",
+    "reminders.tsv",
+    "icon.png",
+    "TANZIL-NOTICE.txt"
+  ]
+}

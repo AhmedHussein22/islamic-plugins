@@ -30,3 +30,19 @@
 ## المساهمة
 
 اعمل Fork وابعت Pull Request. الدمج على `main` يحتاج مراجعة مالك الكود.
+
+## VS Code
+
+إضافتان مستقلتان لنسخة VS Code المكتبية من 1.85 فما فوق. أوامر العرض اليدوي موجودة في الـCommand Palette تحت **Islamic Dua: اعرض دعاء الآن** و**Islamic Adhkar: اعرض ذكر الآن**. كل بطاقة بالعربي تعرض نص واحد وتحته السياق ورابط المرجع. إعداد المدة مستقل لكل إضافة، والنصوص بتتضمّن من نفس ملفات `content/` وقت البناء.
+
+```bash
+cd vscode
+npm ci
+npm test
+npm run package
+npm run test:integration
+```
+
+أمر `npm run package` بيطلع ملفين VSIX في `vscode/build/`. للتثبيت اختار **Extensions: Install from VSIX…**. اختبار الـExtension Host يحتاج جلسة عرض رسومية، وممكن تحدد نسخة محلية من VS Code بمتغير `VSCODE_EXECUTABLE`.
+
+لرفع النسختين على Visual Studio Marketplace، استخدم حساب ناشر VS Code المطابق لقيمة `publisher` في ملفَي `package.json`. بعد تسجيل الدخول عند الناشر، شغّل `npx vsce publish --packagePath build/<extension>.vsix` لكل ملف.
