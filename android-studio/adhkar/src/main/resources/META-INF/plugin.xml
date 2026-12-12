@@ -1,0 +1,18 @@
+<idea-plugin>
+    <id>dev.islamicplugins.adhkar</id>
+    <name>Islamic Adhkar</name>
+    <vendor>Ahmed Hussein</vendor>
+    <description><![CDATA[Short authentic Sunnah remembrances, one at a time, with context and references. The catalog works offline.]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="dev.islamicplugins.StartReminders"/>
+        <notificationGroup id="الأذكار" displayType="BALLOON"/>
+        <applicationConfigurable id="dev.islamicplugins.adhkar.settings" parentId="tools"
+                                 displayName="الأذكار" instance="dev.islamicplugins.ReminderSettings"/>
+    </extensions>
+    <actions>
+        <action id="dev.islamicplugins.adhkar.show" class="dev.islamicplugins.ShowReminder" text="اعرض ذكر الآن">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

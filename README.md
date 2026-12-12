@@ -1,2 +1,30 @@
-# islamic-plugins
-Islamic Dua and Islamic Adhkar plugins with reusable content catalogs.
+# Islamic Plugins
+
+إضافتان مستقلتان لـ Android Studio، بمحتوى عربي محفوظ داخل كل إضافة.
+
+| الإضافة | المحتوى | العرض اليدوي |
+| --- | --- | --- |
+| Islamic Dua | أدعية الأنبياء من القرآن وأدعية ثابتة من السنة | Tools → اعرض دعاء الآن |
+| Islamic Adhkar | أذكار قصيرة ثابتة من السنة، ذكر واحد في كل إشعار | Tools → اعرض ذكر الآن |
+
+تحت النص يظهر السياق ومرجعه. لكل إضافة إعداد مستقل تحت **Settings → Tools** لاختيار تذكير كل ٣٠ أو ٦٠ أو ١٢٠ دقيقة أو إيقافه. الوضع الافتراضي ٦٠ دقيقة، ويظهر الإشعار التلقائي أثناء العمل في نافذة مشروع نشطة. يشتغل المحتوى أوفلاين.
+
+## Android Studio
+
+الهدف الأول Android Studio Rabbit 3 (فرع IntelliJ Platform `262`) مع JDK 25.
+
+```bash
+./gradlew test buildPlugin
+./gradlew :android-studio:dua:runIde
+./gradlew :android-studio:adhkar:runIde
+```
+
+ممكن تستخدم تثبيت محلي لـ Android Studio بإضافة `-PstudioPath=/path/to/android-studio`. ناتج كل إضافة موجود داخل `build/distributions` بتاع الموديول. للتثبيت المحلي اختار **Settings → Plugins → Install Plugin from Disk**.
+
+## المحتوى والمصادر
+
+`content/dua.tsv` و`content/adhkar.tsv` ملفات UTF-8 مستقلة عن Android Studio، قابلة لإعادة الاستخدام في امتدادات VS Code لاحقًا. كل سطر فيه المعرّف والنص والسياق والمرجع ورابطه، بالترتيب. نص القرآن مقتطف من [Tanzil](https://tanzil.net/) وإشعار حقوقه في [TANZIL-NOTICE.txt](content/TANZIL-NOTICE.txt). نصوص السنة مختارة من صحيح البخاري وصحيح مسلم، والمرجع المباشر مع كل نص.
+
+## المساهمة
+
+اعمل Fork وابعت Pull Request. الدمج على `main` يحتاج مراجعة مالك الكود.

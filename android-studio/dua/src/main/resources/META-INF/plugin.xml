@@ -1,0 +1,18 @@
+<idea-plugin>
+    <id>dev.islamicplugins.dua</id>
+    <name>Islamic Dua</name>
+    <vendor>Ahmed Hussein</vendor>
+    <description><![CDATA[Quranic and authentic Sunnah supplications with their context and references, available offline.]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="dev.islamicplugins.StartReminders"/>
+        <notificationGroup id="الدعاء" displayType="BALLOON"/>
+        <applicationConfigurable id="dev.islamicplugins.dua.settings" parentId="tools"
+                                 displayName="الدعاء" instance="dev.islamicplugins.ReminderSettings"/>
+    </extensions>
+    <actions>
+        <action id="dev.islamicplugins.dua.show" class="dev.islamicplugins.ShowReminder" text="اعرض دعاء الآن">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
