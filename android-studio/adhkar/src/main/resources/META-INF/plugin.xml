@@ -2,7 +2,12 @@
     <id>dev.islamicplugins.adhkar</id>
     <name>Islamic Adhkar</name>
     <vendor>Ahmed Hussein</vendor>
-    <description><![CDATA[Short authentic Sunnah remembrances, one at a time, with context and references. The catalog works offline.]]></description>
+    <description><![CDATA[
+        <p>Get one Sunnah remembrance at a time, with its context and source, while working in your IDE.</p>
+        <p dir="rtl">٣٥ ذكر من السنة، فيها التسبيح والاستغفار والتهليل. كل إشعار يعرض ذكر واحد وتحته سياقه ومرجعه.</p>
+        <p dir="rtl">اختار التذكير كل ٣٠ أو ٦٠ أو ١٢٠ دقيقة من Settings → Tools، أو افتح ذكر في أي وقت من Tools → اعرض ذكر الآن. المحتوى بيشتغل من غير إنترنت.</p>
+    ]]></description>
+    <change-notes><![CDATA[Initial Marketplace release with 35 sourced remembrances and offline reminders.]]></change-notes>
     <depends>com.intellij.modules.platform</depends>
     <extensions defaultExtensionNs="com.intellij">
         <postStartupActivity implementation="dev.islamicplugins.StartReminders"/>

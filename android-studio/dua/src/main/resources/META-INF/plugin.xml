@@ -2,7 +2,13 @@
     <id>dev.islamicplugins.dua</id>
     <name>Islamic Dua</name>
     <vendor>Ahmed Hussein</vendor>
-    <description><![CDATA[Quranic and authentic Sunnah supplications with their context and references, available offline.]]></description>
+    <description><![CDATA[
+        <p>Read Quranic and Sunnah supplications with their context and sources while working in your IDE.</p>
+        <p dir="rtl">١٠٦ أدعية من القرآن والسنة، منها أدعية الأنبياء. كل إشعار يعرض دعاء واحد ومعاه سياقه ومرجعه.</p>
+        <p dir="rtl">اختار التذكير كل ٣٠ أو ٦٠ أو ١٢٠ دقيقة من Settings → Tools، أو افتح دعاء في أي وقت من Tools → اعرض دعاء الآن. المحتوى بيشتغل من غير إنترنت.</p>
+        <p>Quran text from the <a href="https://tanzil.net/">Tanzil Project</a>.</p>
+    ]]></description>
+    <change-notes><![CDATA[Initial Marketplace release with 106 sourced supplications and offline reminders.]]></change-notes>
     <depends>com.intellij.modules.platform</depends>
     <extensions defaultExtensionNs="com.intellij">
         <postStartupActivity implementation="dev.islamicplugins.StartReminders"/>

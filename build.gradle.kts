@@ -14,7 +14,7 @@ configure(listOf(project(":android-studio:dua"), project(":android-studio:adhkar
     apply(plugin = "org.jetbrains.intellij.platform")
 
     group = "dev.islamicplugins"
-    version = "0.1.0"
+    version = "0.2.1"
     val androidStudioVersion = "2026.2.3.6"
     val studioPath = providers.gradleProperty("studioPath").orNull
 
