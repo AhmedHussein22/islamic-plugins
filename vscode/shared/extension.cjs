@@ -16,12 +16,15 @@ async function activate(context) {
     let displayedId;
     let panel;
     let timer;
-    let notificationOpen = false;
+    let activeNotification;
+    let notificationTimeout;
     let disposed = false;
 
     const dispose = () => {
         disposed = true;
         clearInterval(timer);
+        clearTimeout(notificationTimeout);
+        activeNotification = undefined;
         panel?.dispose();
     };
     context.subscriptions.push(new vscode.Disposable(dispose));
@@ -81,11 +84,18 @@ async function activate(context) {
     }
 
     async function showScheduledReminder() {
-        if (!vscode.window.state.focused || notificationOpen || disposed) return;
+        if (!vscode.window.state.focused || activeNotification || disposed) return;
         const reminder = pickReminder(true);
         const action = 'اقرأ النص والمرجع';
         const repeat = 'رجّعلي الآية دي بكرة';
-        notificationOpen = true;
+        const notification = {};
+        activeNotification = notification;
+        notificationTimeout = setTimeout(() => {
+            if (activeNotification === notification) {
+                activeNotification = undefined;
+                notificationTimeout = undefined;
+            }
+        }, 5 * 60_000);
         try {
             const picked = await vscode.window.showInformationMessage(
                 `${reminder.text}\n${reminder.hint}\n${reminder.source}`,
@@ -93,7 +103,11 @@ async function activate(context) {
             if (picked === action && !disposed) showCard(reminder);
             if (picked === repeat && repeatCommand) await scheduleRepeat(reminder.id);
         } finally {
-            notificationOpen = false;
+            if (activeNotification === notification) {
+                clearTimeout(notificationTimeout);
+                notificationTimeout = undefined;
+                activeNotification = undefined;
+            }
         }
     }
 

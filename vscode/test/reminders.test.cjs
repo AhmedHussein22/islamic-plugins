@@ -11,7 +11,9 @@ test('reconfigures the timer, skips unfocused windows, and opens the notified en
     const module = { exports: {} };
     const savedIds = [];
     const timers = new Map();
+    const timeouts = new Map();
     const notifications = [];
+    const responses = [];
     const subscriptions = [];
     const windowState = { focused: false };
     const panel = {
@@ -43,7 +45,7 @@ test('reconfigures the timer, skips unfocused windows, and opens the notified en
             createWebviewPanel: () => panel,
             showInformationMessage(message, action) {
                 notifications.push({ message, action });
-                return new Promise(resolve => { respond = resolve; });
+                return new Promise(resolve => { responses.push(resolve); });
             },
         },
     };
@@ -62,6 +64,18 @@ test('reconfigures the timer, skips unfocused windows, and opens the notified en
             return key;
         },
         clearInterval: id => timers.delete(id),
+        setTimeout(callback, delay) {
+            const key = Symbol();
+            timeouts.set(key, {
+                callback: () => {
+                    timeouts.delete(key);
+                    callback();
+                },
+                delay,
+            });
+            return key;
+        },
+        clearTimeout: id => timeouts.delete(id),
         console,
     });
 
@@ -91,18 +105,37 @@ test('reconfigures the timer, skips unfocused windows, and opens the notified en
     assert.equal(notifications.length, 1);
     assert.notEqual(savedIds[0], 'muslim-2694');
 
-    respond(notifications[0].action);
+    const firstTimeout = [...timeouts.values()][0];
+    assert.equal(firstTimeout.delay, 300_000);
+    firstTimeout.callback();
+    timer.callback();
+    assert.equal(notifications.length, 2);
+    assert.notEqual(savedIds[1], savedIds[0]);
+    timer.callback();
+    assert.equal(notifications.length, 2);
+
+    responses[0](notifications[0].action);
     await new Promise(setImmediate);
-    const [text, hint, source] = notifications[0].message.split('\n');
+    let [text, hint, source] = notifications[0].message.split('\n');
     const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
     assert.ok(panel.webview.html.includes(escape(text)));
     assert.ok(panel.webview.html.includes(escape(hint)));
     assert.ok(panel.webview.html.includes(escape(source)));
+    timer.callback();
+    assert.equal(notifications.length, 2);
+
+    responses[1](notifications[1].action);
+    await new Promise(setImmediate);
+    [text, hint, source] = notifications[1].message.split('\n');
+    assert.ok(panel.webview.html.includes(escape(text)));
+    assert.ok(panel.webview.html.includes(escape(hint)));
+    assert.ok(panel.webview.html.includes(escape(source)));
     runCommand();
-    assert.notEqual(savedIds[1], savedIds[0]);
+    assert.notEqual(savedIds[2], savedIds[1]);
 
     interval = 0;
     onChange({ affectsConfiguration: () => true });
     assert.equal(timers.size, 0);
     subscriptions[0].dispose();
+    assert.equal(timeouts.size, 0);
 });
