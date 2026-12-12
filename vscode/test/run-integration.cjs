@@ -16,7 +16,7 @@ async function main() {
         await runTests({
             version: 'stable',
             vscodeExecutablePath: process.env.VSCODE_EXECUTABLE,
-            extensionDevelopmentPath: ['dua', 'adhkar'].map(kind => path.join(root, 'build', kind)),
+            extensionDevelopmentPath: ['dua', 'adhkar', 'ayah'].map(kind => path.join(root, 'build', kind)),
             extensionTestsPath: path.join(__dirname, 'extension-host.cjs'),
             launchArgs: args,
         });

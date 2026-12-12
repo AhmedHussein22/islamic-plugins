@@ -5,10 +5,13 @@ function escapeHtml(str) {
     return str.replace(/[&<>"']/gu, char => entities[char]);
 }
 
-function reminderHtml(reminder, title, stylesheet, cspSource, quranAttribution) {
+function reminderHtml(reminder, title, stylesheet, cspSource, quranAttribution, repeatUrl) {
     const { text, hint, source, sourceUrl } = reminder;
     const attribution = quranAttribution && reminder.id.startsWith('quran-')
         ? '<p class="attribution">نص الآية من <a href="https://tanzil.net/">مشروع تنزيل</a></p>'
+        : '';
+    const recall = repeatUrl
+        ? `<p class="actions"><a class="recall" href="${escapeHtml(repeatUrl)}">رجّعلي الآية دي بكرة</a></p>`
         : '';
 
     return `<!doctype html>
@@ -27,6 +30,7 @@ function reminderHtml(reminder, title, stylesheet, cspSource, quranAttribution) 
       <p class="hint">${escapeHtml(hint)}</p>
       <p class="source"><a href="${escapeHtml(sourceUrl)}">${escapeHtml(source)}</a></p>
       ${attribution}
+      ${recall}
     </article>
   </main>
 </body>

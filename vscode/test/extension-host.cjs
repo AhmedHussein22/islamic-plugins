@@ -7,9 +7,10 @@ async function run() {
     const cases = [
         ['dua', 'islamicDua', 'الدعاء'],
         ['adhkar', 'islamicAdhkar', 'الأذكار'],
+        ['ayah-wa-waqfa', 'ayahWaWaqfa', 'آية ووقفة'],
     ];
     for (const [kind, section, title] of cases) {
-        const id = `ahmedhussein22.islamic-${kind}`;
+        const id = `ahmedhussein22.${kind === 'ayah-wa-waqfa' ? kind : `islamic-${kind}`}`;
         const extension = vscode.extensions.getExtension(id);
         assert.ok(extension, `Extension found: ${id}`);
         const config = vscode.workspace.getConfiguration(section);

@@ -33,7 +33,9 @@
 
 ## VS Code
 
-إضافتان مستقلتان لنسخة VS Code المكتبية من 1.85 فما فوق. أوامر العرض اليدوي موجودة في الـCommand Palette تحت **Islamic Dua: اعرض دعاء الآن** و**Islamic Adhkar: اعرض ذكر الآن**. كل بطاقة بالعربي تعرض نص واحد وتحته السياق ورابط المرجع. إعداد المدة مستقل لكل إضافة، والنصوص بتتضمّن من نفس ملفات `content/` وقت البناء.
+تلات إضافات مستقلة لنسخة VS Code المكتبية من 1.85 فما فوق. أوامر العرض اليدوي موجودة في الـCommand Palette تحت **Islamic Dua: اعرض دعاء الآن** و**Islamic Adhkar: اعرض ذكر الآن** و**Ayah Wa Waqfa: اعرض آية الآن**. كل بطاقة بالعربي تعرض نص واحد وتحته السياق ورابط المرجع. إعداد المدة مستقل لكل إضافة، والنصوص بتتضمّن من نفس ملفات `content/` وقت البناء.
+
+ملف `content/ayah.tsv` فيه الـ٢٠٠ آية والوقفات من [مشروع آية ووقفة](https://github.com/AhmedHussein22/ayah-wa-waqfa/blob/d39190f46ae39a8b08eb8f48528780e31e8b3fab/src/main/resources/ayahs.tsv). الإضافة بتخزّن طلب «رجّعلي الآية دي بكرة» محليًا، وتعرضها عند أول تذكير تلقائي مستحق.
 
 ```bash
 cd vscode
@@ -43,6 +45,6 @@ npm run package
 npm run test:integration
 ```
 
-أمر `npm run package` بيطلع ملفين VSIX في `vscode/build/`. للتثبيت اختار **Extensions: Install from VSIX…**. اختبار الـExtension Host يحتاج جلسة عرض رسومية، وممكن تحدد نسخة محلية من VS Code بمتغير `VSCODE_EXECUTABLE`.
+أمر `npm run package` بيطلع تلات ملفات VSIX في `vscode/build/`. للتثبيت اختار **Extensions: Install from VSIX…**. اختبار الـExtension Host يحتاج جلسة عرض رسومية، وممكن تحدد نسخة محلية من VS Code بمتغير `VSCODE_EXECUTABLE`.
 
-لرفع النسختين على Visual Studio Marketplace، استخدم حساب ناشر VS Code المطابق لقيمة `publisher` في ملفَي `package.json`. بعد تسجيل الدخول عند الناشر، شغّل `npx vsce publish --packagePath build/<extension>.vsix` لكل ملف.
+لرفع الإضافات على Visual Studio Marketplace، استخدم حساب ناشر VS Code المطابق لقيمة `publisher` في ملفات `package.json`. بعد تسجيل الدخول عند الناشر، شغّل `npx vsce publish --packagePath build/<extension>.vsix` لكل ملف.

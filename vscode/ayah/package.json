@@ -1,0 +1,92 @@
+{
+  "name": "ayah-wa-waqfa",
+  "displayName": "Ayah Wa Waqfa",
+  "description": "Quran verse reminders with Egyptian Arabic reflections and a remind-me-tomorrow action.",
+  "version": "0.1.1",
+  "publisher": "ahmedhussein22",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "quran",
+    "arabic",
+    "islam",
+    "ayah",
+    "reminders"
+  ],
+  "icon": "icon.png",
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AhmedHussein22/islamic-plugins.git",
+    "directory": "vscode/ayah"
+  },
+  "bugs": {
+    "url": "https://github.com/AhmedHussein22/islamic-plugins/issues"
+  },
+  "homepage": "https://github.com/AhmedHussein22/islamic-plugins",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ayahWaWaqfa.showNow",
+        "title": "اعرض آية الآن",
+        "category": "Ayah Wa Waqfa"
+      }
+    ],
+    "configuration": {
+      "title": "Ayah Wa Waqfa",
+      "properties": {
+        "ayahWaWaqfa.intervalMinutes": {
+          "type": "integer",
+          "enum": [
+            0,
+            30,
+            60
+          ],
+          "default": 60,
+          "scope": "application",
+          "description": "المدة بين التذكيرات بالدقائق. اختار ٠ لإيقاف التذكير التلقائي.",
+          "enumDescriptions": [
+            "إيقاف التذكير",
+            "كل ٣٠ دقيقة",
+            "كل ٦٠ دقيقة"
+          ]
+        }
+      }
+    }
+  },
+  "reminders": {
+    "title": "آية ووقفة",
+    "settingsSection": "ayahWaWaqfa",
+    "showCommand": "ayahWaWaqfa.showNow",
+    "quranAttribution": true,
+    "repeatCommand": "ayahWaWaqfa.repeatTomorrow"
+  },
+  "files": [
+    "LICENSE",
+    "extension.cjs",
+    "catalog.cjs",
+    "render.cjs",
+    "media/reminder.css",
+    "reminders.tsv",
+    "icon.png",
+    "TANZIL-NOTICE.txt",
+    "ayah-policy.cjs"
+  ]
+}

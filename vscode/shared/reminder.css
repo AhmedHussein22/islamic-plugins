@@ -53,3 +53,20 @@ a:focus-visible {
     outline: 2px solid var(--vscode-focusBorder);
     outline-offset: 2px;
 }
+
+.actions {
+    margin-block-start: 1.3rem;
+}
+
+.recall {
+    display: inline-block;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.3rem;
+    color: var(--vscode-button-foreground);
+    background: var(--vscode-button-background);
+    text-decoration: none;
+}
+
+.recall:hover {
+    background: var(--vscode-button-hoverBackground);
+}
