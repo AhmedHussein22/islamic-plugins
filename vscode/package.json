@@ -1,0 +1,14 @@
+{
+  "name": "islamic-plugins-vscode-tools",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "build": "node build.cjs",
+    "package": "node build.cjs --vsix",
+    "test:integration": "node test/run-integration.cjs"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/vsce": "4.1.1"
+  }
+}

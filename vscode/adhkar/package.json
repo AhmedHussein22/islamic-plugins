@@ -1,0 +1,91 @@
+{
+  "name": "islamic-adhkar",
+  "displayName": "Islamic Adhkar",
+  "description": "Sunnah remembrances with Arabic context and sources.",
+  "version": "0.2.2",
+  "publisher": "ahmedhussein22",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "islam",
+    "arabic",
+    "reminders",
+    "adhkar",
+    "sunnah"
+  ],
+  "icon": "icon.png",
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AhmedHussein22/islamic-plugins.git",
+    "directory": "vscode/adhkar"
+  },
+  "bugs": {
+    "url": "https://github.com/AhmedHussein22/islamic-plugins/issues"
+  },
+  "homepage": "https://github.com/AhmedHussein22/islamic-plugins",
+  "contributes": {
+    "commands": [
+      {
+        "command": "islamicAdhkar.showNow",
+        "title": "اعرض ذكر الآن",
+        "category": "Islamic Adhkar"
+      }
+    ],
+    "configuration": {
+      "title": "Islamic Adhkar",
+      "properties": {
+        "islamicAdhkar.intervalMinutes": {
+          "type": "integer",
+          "enum": [
+            0,
+            30,
+            60,
+            120
+          ],
+          "default": 60,
+          "scope": "application",
+          "description": "المدة بين التذكيرات بالدقائق. اختار ٠ لإيقاف التذكير التلقائي.",
+          "enumDescriptions": [
+            "إيقاف التذكير",
+            "كل ٣٠ دقيقة",
+            "كل ٦٠ دقيقة",
+            "كل ١٢٠ دقيقة"
+          ]
+        }
+      }
+    }
+  },
+  "reminders": {
+    "title": "الأذكار",
+    "settingsSection": "islamicAdhkar",
+    "showCommand": "islamicAdhkar.showNow",
+    "quranAttribution": false
+  },
+  "files": [
+    "LICENSE",
+    "extension.cjs",
+    "catalog.cjs",
+    "render.cjs",
+    "media/reminder.css",
+    "reminders.tsv",
+    "icon.png"
+  ]
+}

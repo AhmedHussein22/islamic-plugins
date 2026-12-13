@@ -3,3 +3,5 @@
 .kotlin/
 .idea/
 build/
+node_modules/
+.vscode-test/
